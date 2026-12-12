@@ -1,45 +1,336 @@
-const STORAGE_KEY = "gymapp_state_v1";
+const STORAGE_KEY = "gymapp_seed_v1";
 
-const defaultState = {
-  activeRoutineId: "rutina-1",
-  routines: [
+function makeSets(count, reps, weight) {
+  return Array.from({ length: count }, (_, idx) => ({
+    id: `s-${idx}-${Math.random().toString(36).slice(2, 7)}`,
+    reps,
+    weight,
+    done: false
+  }));
+}
+
+function buildInitialState() {
+  // Ejercicios compartidos / reutilizados tal como en Seed.kt
+  const pressMilitar = {
+    key: "pressMilitar",
+    name: "Press militar banco inclinado",
+    group: "Hombro",
+    notes: "",
+    sets: [
+      { id: "pm-1", reps: 12, weight: 16.0, done: false },
+      { id: "pm-2", reps: 10, weight: 18.0, done: false },
+      { id: "pm-3", reps: 8, weight: 20.0, done: false }
+    ]
+  };
+
+  const poleaTrasNuca = {
+    key: "poleaTrasNuca",
+    name: "Polea tras nuca al 7 de altura",
+    group: "Tríceps",
+    notes: "",
+    sets: [
+      { id: "ptn-1", reps: 12, weight: 13.5, done: false },
+      { id: "ptn-2", reps: 8, weight: 15.8, done: false },
+      { id: "ptn-3", reps: 8, weight: 15.8, done: false }
+    ]
+  };
+
+  const facePull = {
+    key: "facePull",
+    name: "Face pull (altura 15)",
+    group: "Espalda",
+    notes: "",
+    sets: makeSets(3, 10, 20.3)
+  };
+
+  const armCurl = {
+    key: "armCurl",
+    name: "Arm curl (máquina)",
+    group: "Bíceps",
+    notes: "",
+    sets: makeSets(3, 10, 23.0)
+  };
+
+  const bicepsPolea = {
+    key: "bicepsPolea",
+    name: "Bíceps en doble polea",
+    group: "Bíceps",
+    notes: "",
+    sets: makeSets(3, 8, 9.0)
+  };
+
+  const martillo = {
+    key: "martillo",
+    name: "Curl martillo (mancuernas)",
+    group: "Bíceps",
+    notes: "",
+    sets: makeSets(3, 10, 8.0)
+  };
+
+  const day1Exercises = [
     {
-      id: "rutina-1",
-      name: "Día A · Torso",
-      exercises: [
-        { id: "e1", name: "Press banca", sets: 4, reps: 8, weight: 60, done: false },
-        { id: "e2", name: "Remo con barra", sets: 4, reps: 10, weight: 50, done: false }
+      key: "pressPlano",
+      name: "Press en banco plano",
+      group: "Pecho",
+      notes: "",
+      sets: makeSets(3, 10, 16.0)
+    },
+    {
+      key: "pressInclinado",
+      name: "Press en banco inclinado",
+      group: "Pecho",
+      notes: "",
+      sets: makeSets(3, 12, 14.0)
+    },
+    {
+      key: "crucePoleas18",
+      name: "Cruce de poleas al 18 de altura",
+      group: "Pecho",
+      notes: "",
+      sets: [
+        { id: "cp18-1", reps: 10, weight: 6.8, done: false },
+        { id: "cp18-2", reps: 10, weight: 6.8, done: false },
+        { id: "cp18-3", reps: 10, weight: 9.0, done: false }
       ]
     },
     {
-      id: "rutina-2",
-      name: "Día B · Pierna",
-      exercises: [
-        { id: "e3", name: "Sentadilla", sets: 4, reps: 8, weight: 80, done: false }
+      key: "crucePoleas2",
+      name: "Cruce de poleas al 2 de altura",
+      group: "Pecho",
+      notes: "",
+      sets: makeSets(3, 10, 4.5)
+    },
+    {
+      key: "polea18",
+      name: "Polea al 18 de altura (tríceps)",
+      group: "Tríceps",
+      notes: "",
+      sets: [
+        { id: "p18-1", reps: 12, weight: 20.3, done: false },
+        { id: "p18-2", reps: 10, weight: 22.5, done: false },
+        { id: "p18-3", reps: 10, weight: 22.5, done: false }
       ]
+    },
+    poleaTrasNuca,
+    {
+      key: "seatedTriceps",
+      name: "Seated triceps press (alternativa)",
+      group: "Tríceps",
+      notes: "",
+      sets: makeSets(3, 10, 45.0)
+    },
+    {
+      key: "elevLateral",
+      name: "Elevación lateral en polea altura 7",
+      group: "Hombro",
+      notes: "",
+      sets: [
+        { id: "el-1", reps: 12, weight: 4.5, done: false },
+        { id: "el-2", reps: 12, weight: 4.5, done: false },
+        { id: "el-3", reps: 8, weight: 6.8, done: false }
+      ]
+    },
+    pressMilitar,
+    {
+      key: "shoulderPress",
+      name: "Shoulder press (alternativa)",
+      group: "Hombro",
+      notes: "",
+      sets: makeSets(3, 10, 27.0)
     }
-  ]
-};
+  ];
+
+  const day2Exercises = [
+    {
+      key: "jalon",
+      name: "Jalón al pecho",
+      group: "Espalda",
+      notes: "",
+      sets: makeSets(3, 10, 45.0)
+    },
+    {
+      key: "remoUni",
+      name: "Remo horizontal unilateral",
+      group: "Espalda",
+      notes: "+ el rulo",
+      sets: makeSets(3, 10, 39.0)
+    },
+    {
+      key: "remoJunto",
+      name: "Remo horizontal junto",
+      group: "Espalda",
+      notes: "",
+      sets: makeSets(3, 10, 52.0)
+    },
+    {
+      key: "tirada",
+      name: "Tirada vertical",
+      group: "Espalda",
+      notes: "",
+      sets: [
+        { id: "tv-1", reps: 12, weight: 70.0, done: false },
+        { id: "tv-2", reps: 10, weight: 80.0, done: false },
+        { id: "tv-3", reps: 10, weight: 80.0, done: false }
+      ]
+    },
+    {
+      key: "rearDelt",
+      name: "Rear delt",
+      group: "Espalda",
+      notes: "",
+      sets: makeSets(3, 10, 52.0)
+    },
+    facePull,
+    armCurl,
+    bicepsPolea,
+    martillo,
+    {
+      key: "curlBanco",
+      name: "Curl bíceps (mancuernas, banco al 3)",
+      group: "Bíceps",
+      notes: "",
+      sets: makeSets(3, 10, 12.0)
+    }
+  ];
+
+  const day3Exercises = [
+    {
+      key: "aduccion",
+      name: "Aducción",
+      group: "Pierna",
+      notes: "",
+      sets: makeSets(3, 12, 55.4)
+    },
+    {
+      key: "abduccion",
+      name: "Abducción",
+      group: "Pierna",
+      notes: "",
+      sets: makeSets(3, 10, 59.0)
+    },
+    {
+      key: "curlPierna",
+      name: "Curl de pierna",
+      group: "Pierna",
+      notes: "",
+      sets: makeSets(3, 8, 61.3)
+    },
+    {
+      key: "pressPierna",
+      name: "Press de pierna",
+      group: "Pierna",
+      notes: "",
+      sets: makeSets(3, 10, 83.6)
+    },
+    {
+      key: "curlProno",
+      name: "Curl de pierna prono (tumbado boca abajo)",
+      group: "Pierna",
+      notes: "",
+      sets: makeSets(3, 10, 50.0)
+    },
+    {
+      key: "extensionPiernas",
+      name: "Extensión de piernas",
+      group: "Pierna",
+      notes: "",
+      sets: makeSets(3, 10, 59.0)
+    },
+    {
+      key: "maquinaAbdominales",
+      name: "Máquina abdominales",
+      group: "Abdominales",
+      notes: "",
+      sets: makeSets(3, 10, 64.0)
+    }
+  ];
+
+  const day4Exercises = [
+    pressMilitar,
+    {
+      key: "elevLateralD4",
+      name: "Elevación lateral en polea altura 7",
+      group: "Hombro",
+      notes: "",
+      sets: [
+        { id: "eld4-1", reps: 12, weight: 4.5, done: false },
+        { id: "eld4-2", reps: 12, weight: 4.5, done: false },
+        { id: "eld4-3", reps: 8, weight: 6.8, done: false }
+      ]
+    },
+    facePull,
+    {
+      key: "tricepsPolea",
+      name: "Tríceps (polea)",
+      group: "Tríceps",
+      notes: "",
+      sets: [
+        { id: "tp-1", reps: 8, weight: 6.8, done: false },
+        { id: "tp-2", reps: 8, weight: 6.8, done: false },
+        { id: "tp-3", reps: 8, weight: 4.5, done: false }
+      ]
+    },
+    poleaTrasNuca,
+    bicepsPolea,
+    armCurl,
+    martillo
+  ];
+
+  return {
+    activeDayId: "dia-1",
+    days: [
+      {
+        id: "dia-1",
+        short: "Día 1",
+        name: "Día 1 · Pecho, hombro, tríceps",
+        focus: "Pecho, hombro, tríceps",
+        exercises: day1Exercises
+      },
+      {
+        id: "dia-2",
+        short: "Día 2",
+        name: "Día 2 · Espalda, bíceps",
+        focus: "Espalda, bíceps",
+        exercises: day2Exercises
+      },
+      {
+        id: "dia-3",
+        short: "Día 3",
+        name: "Día 3 · Pierna",
+        focus: "Pierna y abdominales",
+        exercises: day3Exercises
+      },
+      {
+        id: "dia-4",
+        short: "Día 4",
+        name: "Día 4 · Brazo",
+        focus: "Brazo",
+        exercises: day4Exercises
+      }
+    ]
+  };
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(defaultState);
+    if (!raw) return buildInitialState();
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.routines) || parsed.routines.length === 0) {
-      return structuredClone(defaultState);
+    if (!Array.isArray(parsed.days) || parsed.days.length === 0) {
+      return buildInitialState();
     }
     return parsed;
   } catch {
-    return structuredClone(defaultState);
+    return buildInitialState();
   }
 }
 
 let state = loadState();
 
-const routineSelect = document.getElementById("routine-select");
-const addRoutineBtn = document.getElementById("add-routine-btn");
-const routineTitle = document.getElementById("routine-title");
+const daysBar = document.getElementById("days-bar");
+const editFocusBtn = document.getElementById("edit-focus-btn");
+const dayTitle = document.getElementById("day-title");
+const dayFocus = document.getElementById("day-focus");
 const progressBadge = document.getElementById("progress-badge");
 const exerciseList = document.getElementById("exercise-list");
 const emptyState = document.getElementById("empty-state");
@@ -57,10 +348,28 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function getActiveRoutine() {
-  return (
-    state.routines.find((r) => r.id === state.activeRoutineId) || state.routines[0]
-  );
+function getActiveDay() {
+  return state.days.find((d) => d.id === state.activeDayId) || state.days[0];
+}
+
+function isExerciseDone(ex) {
+  return Array.isArray(ex.sets) && ex.sets.length > 0 && ex.sets.every((s) => s.done);
+}
+
+function summarizeSets(sets) {
+  if (!sets || sets.length === 0) return "";
+  const groups = [];
+  for (const s of sets) {
+    const last = groups[groups.length - 1];
+    if (last && last.reps === s.reps && last.weight === s.weight) {
+      last.count += 1;
+    } else {
+      groups.push({ count: 1, reps: s.reps, weight: s.weight });
+    }
+  }
+  return groups
+    .map((g) => `${g.count}×${g.reps}${g.weight > 0 ? ` @ ${g.weight} kg` : ""}`)
+    .join(" + ");
 }
 
 function formatTime(totalSec) {
@@ -118,36 +427,57 @@ timerPreset.addEventListener("change", () => {
   renderTimer();
 });
 
-function renderRoutinesSelect() {
-  routineSelect.innerHTML = "";
-  state.routines.forEach((routine) => {
-    const option = document.createElement("option");
-    option.value = routine.id;
-    option.textContent = routine.name;
-    option.selected = routine.id === getActiveRoutine().id;
-    routineSelect.appendChild(option);
+function renderDaysBar() {
+  const activeDay = getActiveDay();
+  daysBar.innerHTML = "";
+
+  state.days.forEach((day) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `day-pill ${day.id === activeDay.id ? "active" : ""}`;
+    btn.textContent = day.short;
+    btn.addEventListener("click", () => {
+      state.activeDayId = day.id;
+      saveState();
+      renderDaysBar();
+      renderExercises();
+    });
+    daysBar.appendChild(btn);
   });
 }
 
 function renderExercises() {
-  const routine = getActiveRoutine();
-  state.activeRoutineId = routine.id;
-  routineTitle.textContent = routine.name;
+  const day = getActiveDay();
+  state.activeDayId = day.id;
+  dayTitle.textContent = day.name;
+  dayFocus.textContent = day.focus;
 
-  const doneCount = routine.exercises.filter((e) => e.done).length;
-  progressBadge.textContent = `${doneCount} / ${routine.exercises.length} hechos`;
+  const doneCount = day.exercises.filter((e) => isExerciseDone(e)).length;
+  progressBadge.textContent = `${doneCount} / ${day.exercises.length} hechos`;
 
   exerciseList.innerHTML = "";
-  emptyState.style.display = routine.exercises.length === 0 ? "block" : "none";
+  emptyState.style.display = day.exercises.length === 0 ? "block" : "none";
 
-  routine.exercises.forEach((ex) => {
+  day.exercises.forEach((ex, exIdx) => {
+    const allDone = isExerciseDone(ex);
     const li = document.createElement("li");
-    li.className = `exercise-item ${ex.done ? "done" : ""}`;
+    li.className = `exercise-item ${allDone ? "done" : ""}`;
+    li.style.flexDirection = "column";
+    li.style.alignItems = "stretch";
+
+    const topRow = document.createElement("div");
+    topRow.style.display = "flex";
+    topRow.style.justifyContent = "space-between";
+    topRow.style.alignItems = "center";
+    topRow.style.gap = "10px";
 
     const mainDiv = document.createElement("div");
     mainDiv.className = "exercise-main";
     mainDiv.addEventListener("click", () => {
-      ex.done = !ex.done;
+      const targetState = !allDone;
+      ex.sets.forEach((s) => {
+        s.done = targetState;
+      });
       saveState();
       renderExercises();
     });
@@ -155,8 +485,8 @@ function renderExercises() {
     const checkBtn = document.createElement("button");
     checkBtn.type = "button";
     checkBtn.className = "check-btn";
-    checkBtn.setAttribute("aria-label", "Marcar ejercicio como completado");
-    checkBtn.textContent = ex.done ? "✓" : "";
+    checkBtn.setAttribute("aria-label", "Marcar todas las series");
+    checkBtn.textContent = allDone ? "✓" : "";
 
     const infoDiv = document.createElement("div");
     const titleSpan = document.createElement("span");
@@ -165,8 +495,8 @@ function renderExercises() {
 
     const metaSpan = document.createElement("span");
     metaSpan.className = "exercise-meta";
-    const weightText = ex.weight ? ` · ${ex.weight} kg` : "";
-    metaSpan.textContent = `${ex.sets} series × ${ex.reps} reps${weightText}`;
+    const notePart = ex.notes ? ` · ${ex.notes}` : "";
+    metaSpan.textContent = `${ex.group} · ${summarizeSets(ex.sets)}${notePart}`;
 
     infoDiv.append(titleSpan, metaSpan);
     mainDiv.append(checkBtn, infoDiv);
@@ -177,37 +507,49 @@ function renderExercises() {
     delBtn.setAttribute("aria-label", "Eliminar ejercicio");
     delBtn.textContent = "✕";
     delBtn.addEventListener("click", () => {
-      routine.exercises = routine.exercises.filter((item) => item.id !== ex.id);
+      day.exercises.splice(exIdx, 1);
       saveState();
       renderExercises();
     });
 
-    li.append(mainDiv, delBtn);
+    topRow.append(mainDiv, delBtn);
+
+    const setsWrap = document.createElement("div");
+    setsWrap.style.display = "flex";
+    setsWrap.style.flexWrap = "wrap";
+    setsWrap.style.gap = "6px";
+    setsWrap.style.marginTop = "10px";
+
+    ex.sets.forEach((s, idx) => {
+      const sBtn = document.createElement("button");
+      sBtn.type = "button";
+      sBtn.textContent = `S${idx + 1}: ${s.reps}r · ${s.weight}kg`;
+      sBtn.style.padding = "6px 10px";
+      sBtn.style.fontSize = "0.8rem";
+      sBtn.style.borderRadius = "999px";
+      sBtn.style.background = s.done ? "var(--accent)" : "var(--surface-2)";
+      sBtn.style.color = s.done ? "var(--accent-text)" : "var(--text)";
+      sBtn.addEventListener("click", () => {
+        s.done = !s.done;
+        saveState();
+        renderExercises();
+      });
+      setsWrap.appendChild(sBtn);
+    });
+
+    li.append(topRow, setsWrap);
     exerciseList.appendChild(li);
   });
 }
 
-routineSelect.addEventListener("change", () => {
-  state.activeRoutineId = routineSelect.value;
-  saveState();
-  renderExercises();
-});
-
-addRoutineBtn.addEventListener("click", () => {
-  const name = prompt("Nombre de la nueva rutina (ej. Día C · Pull):");
-  if (!name || !name.trim()) return;
-
-  const newRoutine = {
-    id: `rutina-${Date.now()}`,
-    name: name.trim(),
-    exercises: []
-  };
-
-  state.routines.push(newRoutine);
-  state.activeRoutineId = newRoutine.id;
-  saveState();
-  renderRoutinesSelect();
-  renderExercises();
+editFocusBtn.addEventListener("click", () => {
+  const day = getActiveDay();
+  const nextFocus = prompt(`Descripción para ${day.name}:`, day.focus);
+  if (nextFocus && nextFocus.trim()) {
+    day.focus = nextFocus.trim();
+    saveState();
+    renderExercises();
+  }
 });
 
 exerciseForm.addEventListener("submit", (e) => {
@@ -218,20 +560,19 @@ exerciseForm.addEventListener("submit", (e) => {
   const weightInput = document.getElementById("exercise-weight");
 
   const name = nameInput.value.trim();
-  const sets = Number(setsInput.value);
+  const setsCount = Number(setsInput.value);
   const reps = Number(repsInput.value);
-  const weight = weightInput.value ? Number(weightInput.value) : null;
+  const weight = weightInput.value ? Number(weightInput.value) : 0;
 
-  if (!name || sets < 1 || reps < 1) return;
+  if (!name || setsCount < 1 || reps < 1) return;
 
-  const routine = getActiveRoutine();
-  routine.exercises.push({
-    id: `ex-${Date.now()}`,
+  const day = getActiveDay();
+  day.exercises.push({
+    key: `ex-${Date.now()}`,
     name,
-    sets,
-    reps,
-    weight,
-    done: false
+    group: day.focus,
+    notes: "",
+    sets: makeSets(setsCount, reps, weight)
   });
 
   saveState();
@@ -246,6 +587,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-renderRoutinesSelect();
+renderDaysBar();
 renderExercises();
 renderTimer();
